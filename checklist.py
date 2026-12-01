@@ -20,7 +20,7 @@ def spin_wheel():
     name_wheel.spin()
 
 def winner_wheel_spin():
-    filename = "Wheels/" + name_wheel.winner  # str()? tostring?
+    filename = "/home/kasso/Documents/wheel/wheel/Wheels/" + name_wheel.winner  # str()? tostring?
     print(f"{filename=}")
     winnerPWIF = PWIF(filename)
     winners_movies = winnerPWIF.slices
@@ -38,7 +38,7 @@ def winner_wheel_spin():
 
 def override_click():
     winner = entry.get()
-    filename = "Wheels/" + winner
+    filename = "/home/kasso/Documents/wheel/wheel/Wheels/" + winner
     global winner_wheel
     name_wheel.winner = winner
     new_winner_PWIF = PWIF(filename)
@@ -53,7 +53,7 @@ def override_click():
 def add_movie():
     #print(winner_wheel.winner)
     print(f"{winner_wheel.winner=}")
-    Big_Wheel = PWIF("movies.pwif")
+    Big_Wheel = PWIF("/home/kasso/Documents/wheel/wheel/movies.pwif")
 
 
     if winner_wheel.winner in Big_Wheel.slices:
@@ -70,7 +70,7 @@ def add_movie():
 
 
 def remove_movie():
-    filename = "Wheels/" + name_wheel.winner  # str()? tostring?
+    filename = "/home/kasso/Documents/wheel/wheel/Wheels/" + name_wheel.winner  # str()? tostring?
     print(f"{filename=}")
     winnerPWIF = PWIF(filename)
     winners_movies = winnerPWIF.slices
