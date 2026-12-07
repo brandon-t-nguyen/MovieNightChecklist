@@ -1,8 +1,8 @@
 import math
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk #requires ttkthemes package!
 
-#from ttkthemes import ThemedTk
+from ttkthemes import ThemedTk
 from wheel import Wheel, PWIF
 
 def enter_data():
@@ -27,14 +27,13 @@ def winner_wheel_spin():
     winners_weights = winnerPWIF.weights
     global winner_wheel
     winner_wheel = Wheel(wheel_canvas, winners_movies, winners_weights, filename)
-    ##account for size 1 list
-
-
     winner_wheel.draw(0)
     winner_wheel.spin()
     index = attendance.slices.index(name_wheel.winner)
     attendance.weights[index] = 1
     attendance.write_list_to_file()
+
+
 
 def override_click():
     winner = entry.get()
@@ -84,8 +83,9 @@ def remove_movie():
 
 
 
-root = tk.Tk() #ThemedTk(theme="equilux")
-color = 'gray' #ttk.Style().lookup(root.get_themes(), "background", default="white")
+
+root = ThemedTk(theme="equilux")
+color = ttk.Style().lookup(root.get_themes(), "background", default="white")
 
 root.configure(background=color)
 root.title("Attendance")
@@ -95,6 +95,7 @@ canvas.grid(sticky='NSEW')
 
 wheel_canvas = tk.Canvas(root, width=510, height=500, bg=color)
 wheel_canvas.grid(sticky='NSEW')
+
 
 rowvar = 0
 winner = ""
